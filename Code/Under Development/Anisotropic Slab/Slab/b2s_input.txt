@@ -1,9 +1,0 @@
-SlabCell
-wcal.nL     = 5
-wcal.isCut  = 0
-wcal.LB     = [0.66 1.00]
-wcal.hkl    = [0 0 1]
-wcal.isConv = 0
-wcal.ref    = ftn58sparse.mat
-
-endSlabCell

@@ -54,3 +54,4 @@ ftn58 = [[4 nbond 0 0 0 0 0 ];ftn58];
 
 save ftn58.mat ftn58
 eval('run TBHmftn.m');
+copyfile('ftn58sparse.mat','super_cell/ftn58sparse.mat');

@@ -4,9 +4,9 @@
 %%% ---------------------------------------------------- %%%
 clear all
 
-E_range = [-2 2];
-Ef      = 0;
-isSP    = 0;
+E_range = [-4 1];
+Ef      = 5.15497639;
+isSP    = 1;
 
 %% Initial info. %%
 load Sftn58sparse.mat
@@ -23,8 +23,8 @@ Sz   = [1 0;0 -1];
 %% Kpoints %%%
 
 nk = 100;
-p1 = [linspace(-0.5,0.0,nk+1)' linspace(0.0,0.0,nk+1)'];
-p2 = [linspace(0.0,0.5,nk)' linspace(0.0,0.0,nk)'];
+p1 = [linspace(1.0,0.0,nk+1)' linspace(0.0,0.0,nk+1)'];
+p2 = [linspace(0.0,2/3,nk)' linspace(0.0,2/3,nk)'];
 
 
 list    = [1 101 200];
@@ -108,7 +108,14 @@ ax.FontSize   = 24;
 ax.FontWeight = 'bold';
 ax.TickLength = [0.02 0.02];
 ax.XTick      = list(:);
-ax.XTickLabel = {'\bf{-$X$}' '\bf{\Gamma}' '\bf{X}'};
+ax.XTickLabel = {'\bf{$\Gamma$}' '\bf{X}' '\bf{M}' '\bf{$\Gamma$}'};
 % ax.XTickLabel = {};
 ax.LineWidth  = 0.5;
 ax.TickLabelInterpreter='latex';
+
+
+function cplot(x,y,c,ls,varargin)
+    % 以插值方式讓線段顏色隨 c 變化
+    surface([x(:) x(:)]', [y(:) y(:)]', zeros(2,numel(x)), [c(:) c(:)]', ...
+            'FaceColor','none','EdgeColor','interp','LineStyle',ls, varargin{:});
+end

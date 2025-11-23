@@ -1,16 +1,16 @@
-function wcal = ReadInput_slab(inputfile)
+function wcal = ReadInput(inputfile)
 %# read lines
 fid = fopen(inputfile,'rt');
 C = textscan(fid, '%s', 'Delimiter',''); C = C{1};
 fclose(fid);
 
 %# start/end of each structure
-startIdx = find(ismember(C, 'SlabCell'));
-endIdx = find(ismember(C, 'endSlabCell'));
+startIdx = find(ismember(C, 'SuperCell'));
+endIdx = find(ismember(C, 'endSuperCell'));
 
 %# array of strucutres
 N = numel(startIdx);
-wcal = struct('nL',0, 'isCut',0, 'LB',0, 'hkl',0, 'isConv',0, 'ref','');
+wcal = struct('vec1',0, 'vec2',0, 'vec3',0, 'file',0);
 wcal = repmat(wcal,[N 1]);
 
 %# parse and store each structure in the array

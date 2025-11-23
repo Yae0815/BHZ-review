@@ -5,7 +5,7 @@
 %%% ---------------------------------------------------- %%%
 clear all
 
-E_range = [-3 3];
+E_range = [-5 5];
 Ef      = 0;%-16;
 isSP    = 0;
 kpath = 'z';
@@ -14,13 +14,14 @@ kx0 = 0.0;
 % --- 費米窗大小 (等能曲線) ---
 sigma = 0.001;  % eV，可自行調整
 %% Initial info. %%
-load super_ftn58sparse.mat
-norb = SPftn58sparse.norb;
-ii   = SPftn58sparse.ij(:,1);
-jj   = SPftn58sparse.ij(:,2);
-dd   = SPftn58sparse.dd;
-tt   = SPftn58sparse.tt;
-BR   = SPftn58sparse.BR;
+file = load('AFM_ftn58sparse.mat');
+ftn58sparse = file.ftn58sparse;
+norb = ftn58sparse.norb;
+ii   = ftn58sparse.ij(:,1);
+jj   = ftn58sparse.ij(:,2);
+dd   = ftn58sparse.dd;
+tt   = ftn58sparse.tt;
+BR   = ftn58sparse.BR;
 Sz   = [1 0;0 -1];
 
 %% Kpoints %%%
