@@ -1,8 +1,8 @@
 LinearCond
 
-wcal.Nk1    = 31
-wcal.Nk2    = 31
-wcal.Nk3    = 31
+wcal.Nk1    = 51
+wcal.Nk2    = 51
+wcal.Nk3    = 51
 wcal.g1     = [-0.5 0.5]
 wcal.g2     = [-0.5 0.5]
 wcal.g3     = [-0.5 0.5]

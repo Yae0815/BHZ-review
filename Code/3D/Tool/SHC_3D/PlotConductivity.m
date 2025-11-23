@@ -1,7 +1,7 @@
 load Conductivity.mat
 
 FIBZ = 1; % the constant to recover the total conductivity from irreducible BZ
-ii   = 22; % the ii^th tensor component
+ii   = 7; % the ii^th tensor component
 
 color1 = [0.8500 0.3250 0.0980];
 %% -------------------------- %%

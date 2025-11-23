@@ -1,7 +1,7 @@
 LinearCond
 
-wcal.Nk1    = 301
-wcal.Nk2    = 301
+wcal.Nk1    = 101
+wcal.Nk2    = 101
 wcal.g1     = [-0.5 0.5]
 wcal.g2     = [-0.5 0.5]
 wcal.Temp   = 0.1
@@ -11,7 +11,7 @@ wcal.Emu    = [-2 2]
 wcal.nE     = 1000
 
 wcal.ncpu   = 12
-wcal.file   = ../ftn58sparse.mat
+wcal.file   = ftn58sparse.mat
 
 endLinearCond
 
