@@ -29,26 +29,21 @@ ftn58_G0_44(:,3)   = (-1)*ftn58_G0_11(:,3);
 ftn58_G0    = [ftn58_G0_11;ftn58_G0_22;ftn58_G0_33;ftn58_G0_44];
 
 %%% Gamma1
-ftn58_G1 = [[1 4 Ax*(1/2i) 1 0 0];[2 3 Ax*(1/2i) 1 0 0];[3 2 Ax*(1/2i) 1 0 0];[4 1 Ax*(1/2i) 1 0 0];
-            [1 4 -Ax*(1/2i) -1 0 0];[2 3 -Ax*(1/2i) -1 0 0];[3 2 -Ax*(1/2i) -1 0 0];[4 1 -Ax*(1/2i) -1 0 0]];
+ftn58_G1 = [[1 4 Ax*(1/2i) 1 0 0];[2 3 Ax*(1/2i) 1 0 0];
+            [1 4 -Ax*(1/2i) -1 0 0];[2 3 -Ax*(1/2i) -1 0 0];];
 
 %%% Gamma2
 ftn58_G2 = [[1 4 (-1i)*Ay*(1/2i) 0 1 0];[1 4 (-1)*(-1i)*Ay*(1/2i) 0 -1 0];
-            [2 3 (-1i)*Ay*(1/2i) 0 1 0];[2 3 (-1)*(-1i)*Ay*(1/2i) 0 -1 0];
-            [3 2 (1i)*Ay*(1/2i) 0 1 0];[3 2 (-1)*(1i)*Ay*(1/2i) 0 -1 0];
-            [4 1 (1i)*Ay*(1/2i) 0 1 0];[4 1 (-1)*(1i)*Ay*(1/2i) 0 -1 0];];
+            [2 3 (-1i)*Ay*(1/2i) 0 1 0];[2 3 (-1)*(-1i)*Ay*(1/2i) 0 -1 0];];
 
 %%% Gamma3
 ftn58_G3 = [[1 2 Az*(1/2i) 0 0 1];[1 2 -Az*(1/2i) 0 0 -1];
-            [2 1 Az*(1/2i) 0 0 1];[2 1 -Az*(1/2i) 0 0 -1];
-            [3 4 -Az*(1/2i) 0 0 1];[3 4 Az*(1/2i) 0 0 -1];
-            [4 3 -Az*(1/2i) 0 0 1];[4 3 Az*(1/2i) 0 0 -1];];
+            [3 4 -Az*(1/2i) 0 0 1];[3 4 Az*(1/2i) 0 0 -1];];
 
 %%--Second Term --%%
 msx = ms(1); msy = ms(2); msz = ms(3);
-ftn58_Sx = [[1 3 msx*Delta 0 0 0];[2 4 msx*Delta 0 0 0];[3 1 msx*Delta 0 0 0];[4 2 msx*Delta 0 0 0]];
-ftn58_Sy = [[1 3 (-1i)*msy*Delta 0 0 0];[2 4 (-1i)*msy*Delta 0 0 0];
-             [3 1 (1i)*msy*Delta 0 0 0];[4 2 (1i)*msy*Delta 0 0 0]];
+ftn58_Sx = [[1 3 msx*Delta 0 0 0];[2 4 msx*Delta 0 0 0]];
+ftn58_Sy = [[1 3 (-1i)*msy*Delta 0 0 0];[2 4 (-1i)*msy*Delta 0 0 0];];
 ftn58_Sz = [[1 1 msz*Delta 0 0 0];[2 2 msz*Delta 0 0 0];
              [3 3 -msz*Delta 0 0 0];[4 4 -msz*Delta 0 0 0]];
 ftn58 = [ftn58_G0;ftn58_G1;ftn58_G2;ftn58_G3;ftn58_Sx;ftn58_Sy;ftn58_Sz];
@@ -59,4 +54,3 @@ ftn58 = [[4 nbond 0 0 0 0 0 ];ftn58];
 
 save ftn58.mat ftn58
 eval('run TBHmftn.m');
-eval('run band_ftn.m');

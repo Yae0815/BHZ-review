@@ -5,13 +5,10 @@
 %%% ---------------------------------------------------- %%%
 clear all
 
-use_tilt = 0;
-T = [0.0, 0.5, 0.0]; % <---- 這邊調整傾斜
-
-E_range = [-4 4];
+E_range = [-3 3];
 Ef      = 0;%-16;
 isSP    = 0;
-kpath = 'm';
+kpath = 'z';
 is2D    = 0;
 kx0 = 0.0;
 % --- 費米窗大小 (等能曲線) ---
@@ -94,10 +91,6 @@ for ik=1:nks
     
     Ek(ik,:)  = diag(Etemp);
         %% TILT: 對每個 k 將能譜整體平移 (T·k)
-    if use_tilt
-        tilt_k = real(kpoints(ik,:)*T(:));   % 標準點積
-        Ek(ik,:) = Ek(ik,:) + tilt_k;
-    end
     %% -----
     SSPz      = vec'*kron(Sz,eye(norb/2))*vec;
     SSPz      = (SSPz+SSPz')/2;
@@ -226,9 +219,6 @@ ax.YTick      = E_range(1):1:E_range(2);
     end
     if kpath == 'r'
         ax.XTickLabel = {'\bf{-R}','\bf{$\Gamma$}','\bf{R}'};
-    end
-    if kpath == 'm'
-        ax.XTickLabel = {'$\mathbf{-\bar{X}}$','\bf{$\Gamma$}','$\mathbf{\bar{M}}$'};
     end
 % ax.XTickLabel = {};
 ax.LineWidth  = 1.2;

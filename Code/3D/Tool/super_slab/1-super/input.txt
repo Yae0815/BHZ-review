@@ -2,7 +2,7 @@ SuperCell
 
 wcal.vec1   = [1 0 0]
 wcal.vec2   = [0 1 0]
-wcal.vec3   = [0 0 1]
+wcal.vec3   = [0 0 2]
 wcal.file   = ftn58sparse.mat
 
 endSuperCell
