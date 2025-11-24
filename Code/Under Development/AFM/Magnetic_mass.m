@@ -6,6 +6,7 @@ clear all
 
 %%-- System Parameters --%%
 Delta = 0.6; ms = [0 0 1];
+ms = ms/norm(ms);  % Normalize the magnetic moment vector
 
 msx = ms(1); msy = ms(2); msz = ms(3);
 ftn58_Sx = [[1 3 msx*Delta 0 0 0];[2 4 msx*Delta 0 0 0];[5 7 -1*msx*Delta 0 0 0];[6 8 -1*msx*Delta 0 0 0];];
